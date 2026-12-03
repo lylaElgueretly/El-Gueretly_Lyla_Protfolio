@@ -194,11 +194,15 @@ footer{padding:22px max(5vw,16px)}
 .lbBtn{width:44px;height:44px;border-radius:50%;border:0;background:var(--sky);color:var(--ink);font:700 20px Raleway,sans-serif;cursor:pointer;flex:none}
 .lbBtn:hover,.lbBtn:focus-visible{background:var(--peri);color:#fff}
 .lbStage{display:flex;align-items:center;gap:10px;min-height:0}
-.lbStage img{flex:1;min-width:0;width:100%;max-height:calc(100vh - 190px);object-fit:contain;border-radius:14px}
+.lbZoom{flex:1;min-width:0;max-height:calc(100vh - 190px);overflow:hidden;border-radius:14px;display:flex;justify-content:center;align-items:center}
+.lbZoom img{max-width:100%;max-height:calc(100vh - 190px);object-fit:contain;cursor:zoom-in;border-radius:14px}
+.lbZoom.z{overflow:auto;display:block;height:calc(100vh - 190px);cursor:grab;-webkit-overflow-scrolling:touch}
+.lbZoom.z img{max-width:none;max-height:none;cursor:zoom-out;border-radius:0}
+.lbHint{font-size:13px;font-weight:700;color:var(--peri)}
 .lbFoot{display:flex;justify-content:space-between;gap:12px;font-weight:700;color:var(--ink);font-size:15px}
 .lbFoot span:last-child{opacity:.6}
 .lb.one #lbP,.lb.one #lbNx{visibility:hidden}
-@media(max-width:600px){.lbStage{position:relative}.lbStage .lbBtn{position:absolute;bottom:-56px}.lbStage #lbP{left:0}.lbStage #lbNx{right:0}.lbFoot{padding:0 54px}}
+@media(max-width:600px){.lbStage{position:relative}.lbStage .lbBtn{position:absolute;bottom:-56px}.lbStage #lbP{left:0}.lbStage #lbNx{right:0}.lbFoot{padding:0 54px;flex-direction:column;align-items:center;text-align:center;gap:2px}.lbZoom,.lbZoom img{max-height:calc(100svh - 300px)}.lbZoom.z{height:calc(100svh - 300px)}.lbHint{font-size:12px}.lb.one .lbFoot{padding:0}}
 .svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .sv{background:#fff;border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:14px}
 .sv h3{font-size:19px;font-weight:700;color:var(--teal);line-height:1.25}
@@ -274,8 +278,8 @@ footer{padding:22px max(5vw,16px)}
 
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-labelledby="lbT"><div class="lbBox">
 <div class="lbHead"><h3 id="lbT"></h3><button class="lbBtn" id="lbX" type="button" aria-label="Close">✕</button></div>
-<div class="lbStage"><button class="lbBtn" id="lbP" type="button" aria-label="Previous">‹</button><img id="lbImg" alt=""><button class="lbBtn" id="lbNx" type="button" aria-label="Next">›</button></div>
-<div class="lbFoot"><span id="lbCap"></span><span id="lbN"></span></div>
+<div class="lbStage"><button class="lbBtn" id="lbP" type="button" aria-label="Previous">‹</button><div class="lbZoom" id="lbZ"><img id="lbImg" alt=""></div><button class="lbBtn" id="lbNx" type="button" aria-label="Next">›</button></div>
+<div class="lbFoot"><span id="lbCap"></span><span class="lbHint" id="lbH">Click the picture to zoom</span><span id="lbN"></span></div>
 </div></div>
 <script>
 /* ===== SETTINGS: the only lines you need to edit ===== */
@@ -335,13 +339,13 @@ const SKILLS=[
  ["Partnerships",2,[["USAID AERI programme",""],["Egyptian Museum Centenary",""]]],
  ["Research and evidence",4,[["Making the invisible visible","#g:invisible"],["Technology integration research",""],["Coraline pilot evidence",""]]]
 ];
-const SHOT={rufus_wrong:"sample-rufus-wrong.jpg",canterville_art:"sample-canterville-art.jpg",audio:"sample-audio.jpg",vocab:"sample-vocab.jpg",fill:"sample-fill.jpg",colon:"sample-colon.jpg",buildup:"sample-buildup.jpg",classwork:"sample-classwork.jpg",behaviour:"sample-behaviour.jpg",sharing:"sample-sharing.jpg",homework:"sample-homework.jpg",aerial350:"sample-aerial350.jpg",pduse_model:"sample-pduse-model.jpg",pduse_chain:"sample-pduse-chain.jpg",pduse_sessions:"sample-pduse-sessions.jpg",pduse_exhibit:"sample-pduse-exhibit.jpg",pduse_cycle:"sample-pduse-cycle.jpg"};
+const SHOT={rufus_wrong:"sample-rufus-wrong.jpg",canterville_art:"sample-canterville-art.jpg",audio:"sample-audio.jpg",vocab:"sample-vocab.jpg",fill:"sample-fill.jpg",colon:"sample-colon.jpg",buildup:"sample-buildup.jpg",classwork:"sample-classwork.jpg",behaviour:"sample-behaviour.jpg",sharing:"sample-sharing.jpg",homework:"sample-homework.jpg",aerial350:"sample-aerial350.jpg",pduse_full:"sample-pduse-full.jpg"};
 // sample pop-ups: [image, label]
 const GALLERY={
  rufus:["Rufus revision",[["rufus_wrong","Worksheet to game · Rufus responds to a wrong answer"]]],
  canterville:["The Canterville Ghost",[["canterville_art","Visual"],["audio","Audio · read-aloud extract"],["vocab","Word level · vocabulary match"],["fill","Sentence level · fill in the blanks"]]],
  aerial350:["350 Aerial Art",[["aerial350","Egypt's contribution · 250 volunteers managed"]]],
- pduse:["Coraline exhibition",[["pduse_model","PDUSE model · year 1 design iteration"],["pduse_chain","Translation chain across subjects"],["pduse_sessions","Subject sessions · ten phases"],["pduse_exhibit","Exhibition · community opening"],["pduse_cycle","Role of language · cycle"]]],
+ pduse:["Coraline exhibition",[["pduse_full","PDUSE connected learning · Coraline tunnel pilot"]]],
  homework:["Homework tracker",[["homework","Mark each student in a few taps"]]],
  classwork:["Classwork tracker",[["classwork","Daily view · every student on one screen"]]],
  behaviour:["Behaviour tracker",[["behaviour","Daily view · one click, one occurrence"],["sharing","Live read-only view for pastoral"]]],
@@ -375,7 +379,10 @@ const renderSkills=()=>{$("skGrid").innerHTML=SKILLS.map(([t,ai,ex],i)=>`<articl
  $("statSamples").textContent=SKILLS.reduce((a,x)=>a+x[2].length,0)};
 
 const lb=$("lb"),lbImg=$("lbImg"),lbCap=$("lbCap"),lbT=$("lbT"),lbN=$("lbN");let lbG=null,lbI=0,lbFrom=null;
-const lbShow=()=>{const [k,c]=lbG[1][lbI];lbImg.src=SHOT[k];lbImg.alt=c;lbCap.textContent=c;lbN.textContent=lbG[1].length>1?(lbI+1)+" / "+lbG[1].length:"";lb.classList.toggle("one",lbG[1].length<2)};
+const lbZ=$("lbZ");const lbUnzoom=()=>{lbZ.classList.remove("z");lbImg.style.width="";$("lbH").textContent="Click the picture to zoom"};
+lbImg.addEventListener("click",e=>{if(lbZ.classList.contains("z")){lbUnzoom();return}const rx=e.offsetX/lbImg.clientWidth,ry=e.offsetY/lbImg.clientHeight;const w=Math.max(lbImg.naturalWidth,lbZ.clientWidth*2.2);lbZ.classList.add("z");lbImg.style.width=w+"px";$("lbH").textContent="Drag or scroll to move · click to zoom out";lbZ.scrollLeft=rx*lbImg.clientWidth-lbZ.clientWidth/2;lbZ.scrollTop=ry*lbImg.clientHeight-lbZ.clientHeight/2});
+let lbDrag=null;lbZ.addEventListener("pointerdown",e=>{if(lbZ.classList.contains("z")&&e.pointerType==="mouse")lbDrag={x:e.clientX,y:e.clientY,l:lbZ.scrollLeft,t:lbZ.scrollTop,m:0}});addEventListener("pointermove",e=>{if(!lbDrag)return;const dx=e.clientX-lbDrag.x,dy=e.clientY-lbDrag.y;lbDrag.m=Math.max(lbDrag.m,Math.abs(dx)+Math.abs(dy));lbZ.scrollLeft=lbDrag.l-dx;lbZ.scrollTop=lbDrag.t-dy});addEventListener("pointerup",()=>{setTimeout(()=>lbDrag=null,0)});lbImg.addEventListener("click",e=>{if(lbDrag&&lbDrag.m>5)e.stopImmediatePropagation()},true);
+const lbShow=()=>{lbUnzoom();const [k,c]=lbG[1][lbI];lbImg.src=SHOT[k];lbImg.alt=c;lbCap.textContent=c;lbN.textContent=lbG[1].length>1?(lbI+1)+" / "+lbG[1].length:"";lb.classList.toggle("one",lbG[1].length<2)};
 const lbOpen=(g,b)=>{lbG=GALLERY[g];lbI=0;lbFrom=b;lbT.textContent=lbG[0];lbShow();lb.hidden=false;document.body.style.overflow="hidden";$("lbX").focus()};
 const lbClose=()=>{lb.hidden=true;document.body.style.overflow="";lbFrom&&lbFrom.focus()};
 const lbGo=d=>{lbI=(lbI+d+lbG[1].length)%lbG[1].length;lbShow()};
