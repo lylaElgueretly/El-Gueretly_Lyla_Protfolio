@@ -331,23 +331,33 @@ const GROUPS=[
 // skills: [name, illustration, [[sample, link]]]  paste each link between the quotes
 const SKILLS=[
  ["Programme design",0,[["Interdisciplinary programme","#g:pduse"]]],
- ["Scaling initiatives",6,[["Whole school competitions",""]]],
- ["Learning design",5,[["Worksheets into games","#g:rufus"],["Multimodal reading guides","#g:canterville"],["3D forest lesson",""]]],
- ["EdTech and automation",1,[["Report comment generator",""],["Lesson planner",""],["Classroom trackers","#g:trackers"]]],
- ["Community mobilisation",7,[["Volunteer mobilisation","#g:aerial350"],["GiranApp",""]]],
- ["Training",3,[["Team skills lessons",""],["Entrepreneurship training",""]]],
- ["Partnerships",2,[["USAID AERI programme",""],["Egyptian Museum Centenary",""]]],
- ["Research and evidence",4,[["Making the invisible visible","#g:invisible"],["Technology integration research",""],["Coraline pilot evidence",""]]]
+ ["Scaling initiatives",6,[["Whole school competitions","#g:comp"]]],
+ ["Learning design",5,[["Interactive teacher materials","#g:rufus"],["Accessible textbooks","#g:canterville"],["Gamification","#g:game"]]],
+ ["EdTech and automation",1,[["Report comment generator","#g:reports"],["Lesson planner","#g:planner"],["Classroom trackers","#g:trackers"]]],
+ ["Community mobilisation",7,[["Volunteer mobilisation","#g:aerial350"],["GiranApp","#g:giran"]]],
+ ["Training",3,[["Innovation adoption","#g:innov"],["Making writing visible","#g:writing"],["Entrepreneurship training",""]]],
+ ["Partnerships",2,[["Helm inclusion training",""],["Public spaces consortium","#g:consortium"]]],
+ ["Research and evidence",4,[["Making the invisible visible","#g:invisible"],["EdTech research","#g:techres"],["Programme research","#g:progres"]]]
 ];
-const SHOT={rufus_wrong:"sample-rufus-wrong.jpg",canterville_art:"sample-canterville-art.jpg",audio:"sample-audio.jpg",vocab:"sample-vocab.jpg",fill:"sample-fill.jpg",colon:"sample-colon.jpg",buildup:"sample-buildup.jpg",classwork:"sample-classwork.jpg",behaviour:"sample-behaviour.jpg",sharing:"sample-sharing.jpg",homework:"sample-homework.jpg",aerial350:"sample-aerial350.jpg",pduse_full:"sample-pduse-full.jpg",pduse_model:"sample-pduse-model.jpg",pduse_chain:"sample-pduse-chain.jpg",pduse_sessions:"sample-pduse-sessions.jpg",pduse_exhibit:"sample-pduse-exhibit.jpg",pduse_cycle:"sample-pduse-cycle.jpg"};
+const SHOT={rufus_wrong:"sample-rufus-wrong.jpg",canterville_art:"sample-canterville-art.jpg",audio:"sample-audio.jpg",vocab:"sample-vocab.jpg",fill:"sample-fill.jpg",colon:"sample-colon.jpg",buildup:"sample-buildup.jpg",classwork:"sample-classwork.jpg",behaviour:"sample-behaviour.jpg",sharing:"sample-sharing.jpg",homework:"sample-homework.jpg",aerial350:"sample-aerial350.jpg",pduse_full:"sample-pduse-full.jpg",beeposter:"sample-beeposter.jpg",speakup:"sample-speakup.jpg",v_comp:"sample-v-comp.jpg",v_innov:"sample-v-innov.jpg",v_writing:"sample-v-writing.jpg",v_research:"sample-v-research.jpg",d_venn:"sample-d-venn.jpg",d_lens:"sample-d-lens.jpg",d_traj:"sample-d-traj.jpg",d_stig:"sample-d-stig.jpg",lp_lesson:"sample-lp-lesson.jpg",lp_app:"sample-lp-app.jpg",lp_plan:"sample-lp-plan.jpg",consortium:"sample-consortium.jpg",gr_guided:"sample-gr-guided.jpg",gr_scaffold:"sample-gr-scaffold.jpg",gr_indep:"sample-gr-indep.jpg",rep_form:"sample-rep-form.jpg",rep_comment:"sample-rep-comment.jpg",cor_garden:"sample-cor-garden.jpg",cor_clue:"sample-cor-clue.jpg",cor_flat:"sample-cor-flat.jpg",pduse_model:"sample-pduse-model.jpg",pduse_chain:"sample-pduse-chain.jpg",pduse_sessions:"sample-pduse-sessions.jpg",pduse_exhibit:"sample-pduse-exhibit.jpg",pduse_cycle:"sample-pduse-cycle.jpg"};
 // sample pop-ups: [image, label]
 const GALLERY={
  pduse:["Interdisciplinary programme",[["pduse_full","Example: Coraline tunnel pilot · complete design"],["pduse_model","Coraline · PDUSE model"],["pduse_chain","Coraline · translation chain across subjects"],["pduse_sessions","Coraline · subject sessions"],["pduse_exhibit","Coraline · exhibition and community opening"],["pduse_cycle","Coraline · role of language"]]],
- rufus:["Worksheets into games",[["rufus_wrong","Example: Rufus revision · responding to a wrong answer"]]],
- canterville:["Multimodal reading guides",[["canterville_art","Example: The Canterville Ghost · visual"],["audio","The Canterville Ghost · read aloud audio"],["vocab","The Canterville Ghost · vocabulary match"],["fill","The Canterville Ghost · fill in the blanks"]]],
+ rufus:["Interactive teacher materials",[["rufus_wrong","Example: a teacher's revision sheet turned into Rufus revision · responding to a wrong answer"]]],
+ canterville:["Accessible textbooks",[["canterville_art","Example: The Canterville Ghost · visual"],["audio","Auditory · the extract read aloud"],["vocab","Interactive · self paced vocabulary match with instant feedback"],["fill","Interactive · self paced fill in the blanks with instant feedback"]]],
+ game:["Gamification",[["cor_garden","Example: Coraline chapter 1 · explore the garden for clues"],["cor_clue","Coraline chapter 1 · each clue opens a reading task"],["cor_flat","Coraline chapter 1 · Coraline's flat, one of five places to explore"]]],
+ reports:["Report comment generator",[["rep_form","Choose subject, year and bands for each student"],["rep_comment","A full report comment in seconds · sample name"]]],
+ consortium:["Public spaces consortium",[["consortium","Takween, Giran and Terous · concept note 2016"]]],
+ giran:["GiranApp",[["consortium","GiranApp · mobilising residents and unions to work with local officials on their public spaces"]]],
+ comp:["Whole school competitions",[["v_comp","Spelling Bee and Speak Up · scaled across key stages with a succession plan"],["beeposter","Spelling Bee · KS3 in year 1, then KS2 and KS1 in year 2"],["speakup","Speak Up · your voice, your ideas, your chance to make a difference"]]],
+ planner:["Lesson planner",[["lp_lesson","1 · The lesson, designed in HTML: Colon Power"],["lp_app","2 · Plan Filler: the school template plus the lesson content"],["lp_plan","3 · The Week 11 plan: five lessons extracted from their materials, with the colon lesson on Wednesday"]]],
+ innov:["Innovation adoption",[["v_innov","Technology adopted to solve real classroom and planning problems"]]],
+ writing:["Making writing visible",[["v_writing","Training · the thinking behind a story made visible"]]],
+ techres:["Technology integration research",[["v_research","Research proposal · technology integration in Cairo's international schools"]]],
+ progres:["Programme research",[["d_venn","Research behind Coraline · three conditions for genuine critical thinking"],["d_lens","PDUSE and ERS · the student's and the designer's journeys"],["d_traj","A trajectory map · knowledge, identity and community"],["d_stig","Stigmergic design · each subject leaves a trace"]]],
  trackers:["Classroom trackers",[["homework","Homework tracker · mark each student in a few taps"],["classwork","Classwork tracker · every student on one screen"],["behaviour","Behaviour tracker · one click, one occurrence"],["sharing","Behaviour tracker · live read only view for pastoral"]]],
  aerial350:["Volunteer mobilisation",[["aerial350","Example: 350.org aerial art · Egypt's contribution · 250 volunteers managed"]]],
- invisible:["Making the invisible visible",[["colon","Non-fiction · the colon in a report paragraph"],["buildup","Fiction · lists that build tension"]]]
+ invisible:["Making the invisible visible",[["buildup","Scaffolding then gradual release · 1 model: the writer's moves numbered"],["gr_guided","2 guided: students find the moves in the model"],["gr_scaffold","3 scaffolded: students write with a sentence frame"],["gr_indep","4 independent: the scaffold is removed"],["colon","The same genre based approach in non-fiction · the colon in a report"]]]
 };
 const SERVICES=[
  ["Leading learning",8,["Teaching and learning leadership","Interdisciplinary curriculum design","Programme monitoring and evaluation"]],
@@ -378,7 +388,7 @@ const renderSkills=()=>{$("skGrid").innerHTML=SKILLS.map(([t,ai,ex],i)=>`<articl
 
 const lb=$("lb"),lbImg=$("lbImg"),lbCap=$("lbCap"),lbT=$("lbT"),lbN=$("lbN");let lbG=null,lbI=0,lbFrom=null;
 const lbZ=$("lbZ");const lbUnzoom=()=>{lbZ.classList.remove("z");lbImg.style.width="";$("lbH").textContent="Click the picture to zoom"};
-lbImg.addEventListener("click",e=>{if(lbZ.classList.contains("z")){lbUnzoom();return}const rx=e.offsetX/lbImg.clientWidth,ry=e.offsetY/lbImg.clientHeight;const w=Math.max(lbImg.naturalWidth,lbZ.clientWidth*2.2);lbZ.classList.add("z");lbImg.style.width=w+"px";$("lbH").textContent="Drag or scroll to move · click to zoom out";lbZ.scrollLeft=rx*lbImg.clientWidth-lbZ.clientWidth/2;lbZ.scrollTop=ry*lbImg.clientHeight-lbZ.clientHeight/2});
+lbImg.addEventListener("click",e=>{if(lbZ.classList.contains("z")){lbUnzoom();return}const rx=e.offsetX/lbImg.clientWidth,ry=e.offsetY/lbImg.clientHeight;const nw=lbImg.naturalWidth,cw=lbZ.clientWidth;const w=nw>=cw*1.4?Math.min(nw,cw*3):cw*1.6;lbZ.classList.add("z");lbImg.style.width=w+"px";$("lbH").textContent="Drag or scroll to move · click to zoom out";lbZ.scrollLeft=rx*lbImg.clientWidth-lbZ.clientWidth/2;lbZ.scrollTop=ry*lbImg.clientHeight-lbZ.clientHeight/2});
 let lbDrag=null;lbZ.addEventListener("pointerdown",e=>{if(lbZ.classList.contains("z")&&e.pointerType==="mouse")lbDrag={x:e.clientX,y:e.clientY,l:lbZ.scrollLeft,t:lbZ.scrollTop,m:0}});addEventListener("pointermove",e=>{if(!lbDrag)return;const dx=e.clientX-lbDrag.x,dy=e.clientY-lbDrag.y;lbDrag.m=Math.max(lbDrag.m,Math.abs(dx)+Math.abs(dy));lbZ.scrollLeft=lbDrag.l-dx;lbZ.scrollTop=lbDrag.t-dy});addEventListener("pointerup",()=>{setTimeout(()=>lbDrag=null,0)});lbImg.addEventListener("click",e=>{if(lbDrag&&lbDrag.m>5)e.stopImmediatePropagation()},true);
 const lbShow=()=>{lbUnzoom();const [k,c]=lbG[1][lbI];lbImg.src=SHOT[k];lbImg.alt=c;lbCap.textContent=c;lbN.textContent=lbG[1].length>1?(lbI+1)+" / "+lbG[1].length:"";lb.classList.toggle("one",lbG[1].length<2)};
 const lbOpen=(g,b)=>{lbG=GALLERY[g];lbI=0;lbFrom=b;lbT.textContent=lbG[0];lbShow();lb.hidden=false;document.body.style.overflow="hidden";$("lbX").focus()};

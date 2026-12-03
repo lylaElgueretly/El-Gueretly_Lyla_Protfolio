@@ -1,18 +1,19 @@
 Skill,Sample,Link,Number,Label
 Programme design,Interdisciplinary programme,#g:pduse,,
-Scaling initiatives,Whole school competitions,,3,key stages
-Learning design,Worksheets into games,#g:rufus,,
-Learning design,Multimodal reading guides,#g:canterville,,
-Learning design,3D forest lesson,,,
+Scaling initiatives,Whole school competitions,#g:comp,3,key stages
+Learning design,Interactive teacher materials,#g:rufus,,
+Learning design,Accessible textbooks,#g:canterville,,
+Learning design,Gamification,#g:game,,
 EdTech and automation,Report comment generator,,,
-EdTech and automation,Lesson planner,,,
+EdTech and automation,Lesson planner,#g:planner,,
 EdTech and automation,Classroom trackers,#g:trackers,,
 Community mobilisation,Volunteer mobilisation,#g:aerial350,250,volunteers managed
-Community mobilisation,GiranApp,,,
-Training,Team skills lessons,,,
+Community mobilisation,GiranApp,#g:giran,,
+Training,Innovation adoption,#g:innov,,
+Training,Making writing visible,#g:writing,,
 Training,Entrepreneurship training,,100%,qualification rate
-Partnerships,USAID AERI programme,,,
-Partnerships,Egyptian Museum Centenary,,,
+Partnerships,Helm inclusion training,,,
+Partnerships,Public spaces consortium,#g:consortium,,
 Research and evidence,Making the invisible visible,#g:invisible,,
-Research and evidence,Technology integration research,,,
-Research and evidence,Coraline pilot evidence,,,
+Research and evidence,EdTech research,#g:techres,,
+Research and evidence,Programme research,#g:progres,,
