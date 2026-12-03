@@ -237,19 +237,22 @@ footer{padding:22px max(5vw,16px)}
 .tab[aria-selected=true]:after{display:none}
 .tabs .panelx{grid-column:1/-1;margin:2px 0 10px}
 }
+.pbx{display:grid;grid-template-columns:minmax(220px,340px) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}.pbx img{width:100%;height:auto;display:block}.pbl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.pbl li:last-child{grid-column:span 2}.pbl li{border-radius:18px;padding:18px 20px;font-weight:800;font-size:clamp(16px,1.5vw,19px);line-height:1.25;color:#16302B;min-height:84px;display:flex;align-items:center}.pb-peach{background:var(--peach)}.pb-sky{background:var(--sky)}.pb-teal{background:var(--teal);color:#fff!important}.pb-white{background:#fff;box-shadow:inset 0 0 0 2px var(--sky)}@media(max-width:900px){.pbx{grid-template-columns:minmax(0,1fr);justify-items:center}.pbx img{width:min(220px,60vw)}.pbl{grid-template-columns:repeat(2,minmax(0,1fr));width:100%}}@media(max-width:480px){.pbl li{font-size:15px;padding:14px;min-height:72px}}
+.hero .focus{margin-top:12px;font-size:clamp(14px,1.2vw,16px);font-weight:700;letter-spacing:.02em;color:var(--teal)}.story{max-width:880px;margin:clamp(24px,3vw,36px) auto 0;font-size:clamp(17px,1.5vw,20px);line-height:1.6;color:#16302B;text-align:center}@media(min-width:901px){.skl{grid-template-columns:repeat(3,minmax(0,1fr))}.sk2 .art{aspect-ratio:2/1}}.ex{flex-direction:column;align-items:flex-start}.csub{font-size:clamp(16px,1.4vw,19px);line-height:1.5;margin-top:10px;color:var(--ink)}
 </style>
 </head>
 <body>
 <nav aria-label="Sections">
 <a class="me" href="#top">Lyla El‑Gueretly</a>
-<a href="#who">Who I am</a><a href="#services">Services</a><a href="#skills">Samples</a><a href="#contact">Contact</a>
+<a href="#who">Who I am</a><a href="#problems">Problems</a><a href="#services">Services</a><a href="#skills">Samples</a><a href="#contact">Contact</a>
 </nav>
 
 <header class="hero" id="top">
 <div class="left">
 <h1>Lyla<br>El‑Gueretly</h1>
-<p class="role">Teaching, Learning and Development Lead</p>
+<p class="role">Learning Experience Designer</p>
 <p class="line1">Systems thinking, grounded in the classroom.</p>
+<p class="focus">Curriculum design · Teacher development · Educational technology</p>
 <p class="trust"><span class="cap">Works across</span>British, Cambridge, Edexcel, American and Egyptian curricula</p>
 </div>
 <div class="right">
@@ -265,13 +268,14 @@ footer{padding:22px max(5vw,16px)}
 <div class="stat c-peri"><b>250</b><span class="cap">Volunteers organised</span></div>
 </div>
 
-<section class="band" id="who" aria-labelledby="whoH"><div class="in"><h2 class="sec" id="whoH">Who I am</h2><div class="tabs" role="tablist" aria-label="Who I am" id="tabs"></div><div class="panelx" role="tabpanel" id="panel" tabindex="0"></div></div></section>
+<section class="band" id="who" aria-labelledby="whoH"><div class="in"><h2 class="sec" id="whoH">Who I am</h2><div class="tabs" role="tablist" aria-label="Who I am" id="tabs"></div><div class="panelx" role="tabpanel" id="panel" tabindex="0"></div><p class="story">I design learning that schools can actually run: interdisciplinary programmes, interactive and accessible materials, and simple tools that give teachers their time back. I start from the classroom, think in systems, build with what a school already has, and train its people to carry the work on.</p></div></section>
+<section class="band" id="problems" aria-labelledby="pbH" style="padding-top:0"><div class="in"><h2 class="sec" id="pbH">Problems I solve</h2><div class="pbx"><img src="illus-problems.png" alt="An open padlock with its key" width="300" height="300" loading="lazy"><ul class="pbl"><li class="pb-peach">Projects that lack depth</li><li class="pb-sky">Research that stays theory</li><li class="pb-teal">Training that fades</li><li class="pb-white">Workload that drains teachers</li><li class="pb-peach">Technology that doesn’t fit</li><li class="pb-sky">Innovation that leaves</li><li class="pb-teal">Parents who stay outside</li><li class="pb-white">Departments that work alone</li><li class="pb-peach">Evidence that stops at exams</li><li class="pb-sky">Pilots that never grow</li><li class="pb-teal">Schools that look the same</li></ul></div></div></section>
 <section class="band peri" id="services" aria-labelledby="svH"><div class="in"><h2 class="sec" id="svH" style="color:#fff">Services</h2><div class="cfd"><p class="cap">Context and budget fit</p><p class="big2">The simplest in-house solution that works for your school, your staff, your students and your budget.</p><p class="cfdsub">Local solutions, built with simple and free tier tools wherever they do the job.</p></div><div class="svc3" id="svGrid"></div></div></section>
 <section class="band" id="skills" aria-labelledby="skH"><div class="in"><h2 class="sec" id="skH">Samples</h2><div class="skl" id="skGrid"></div></div></section>
 
 <section class="band contact" id="contact" aria-labelledby="cH"><div class="in">
 <div class="circle"><img src="portrait.jpg" alt="Lyla El-Gueretly smiling" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></div>
-<h2 id="cH">Let’s talk</h2>
+<div class="chead"><h2 id="cH">Let’s talk</h2><p class="csub">Let’s start with the challenge you’re trying to solve.</p></div>
 <div>
 <form class="cform" id="cform" novalidate>
 <label for="fName">Name</label><input id="fName" name="name" autocomplete="name" required>
@@ -340,14 +344,12 @@ const GROUPS=[
 // paste each example link between the quotes
 // skills: [name, illustration, [[sample, link]]]  paste each link between the quotes
 const SKILLS=[
- ["Programme design",0,[["Interdisciplinary programme","#g:pduse"]]],
- ["Scaling initiatives",6,[["Whole school competitions","#g:comp"]]],
- ["Learning design",5,[["Interactive teacher materials","#g:rufus"],["Accessible textbooks","#g:canterville"],["Gamification","#g:game"]]],
- ["EdTech and automation",1,[["Report comment generator","#g:reports"],["Lesson planner","#g:planner"],["Classroom trackers","#g:trackers"]]],
- ["Community mobilisation",7,[["Volunteer mobilisation","#g:aerial350"],["GiranApp","#g:giran"]]],
- ["Training",3,[["Innovation adoption","#g:innov"],["Making writing visible","#g:writing"],["Entrepreneurship training","#g:eepe"]]],
- ["Partnerships",2,[["Helm inclusion training","#g:helm"],["Public spaces consortium","#g:consortium"]]],
- ["Research and evidence",4,[["Making the invisible visible","#g:invisible"],["EdTech research","#g:techres"],["Programme research","#g:progres"]]]
+ ["Programme design",0,[["Interdisciplinary programme","#g:pduse"],["Whole school competitions","#g:comp"]],8],
+ ["Learning design",5,[["Interactive teacher materials","#g:rufus"],["Accessible textbooks","#g:canterville"],["Gamification","#g:game"]],10],
+ ["EdTech and automation",1,[["Report comment generator","#g:reports"],["Lesson planner","#g:planner"],["Classroom trackers","#g:trackers"]],11],
+ ["Teacher development",3,[["Innovation adoption","#g:innov"],["Making writing visible","#g:writing"],["Entrepreneurship training","#g:eepe"]],13],
+ ["Research and evidence",4,[["Making the invisible visible","#g:invisible"],["EdTech research","#g:techres"],["Programme research","#g:progres"]],15],
+ ["Beyond school",7,[["Volunteer mobilisation","#g:aerial350"],["GiranApp","#g:giran"],["Helm inclusion training","#g:helm"],["Public spaces consortium","#g:consortium"]],12]
 ];
 const SHOT={aerial350:"sample-aerial350.jpg",audio:"sample-audio.jpg",beeposter:"sample-beeposter.jpg",behaviour:"sample-behaviour.jpg",buildup:"sample-buildup.jpg",c3_card:"sample-c3-card.jpg",c4_card:"sample-c4-card.jpg",canterville_art:"sample-canterville-art.jpg",classwork:"sample-classwork.jpg",consortium:"sample-consortium.jpg",d_lens:"sample-d-lens.jpg",d_stig:"sample-d-stig.jpg",d_traj:"sample-d-traj.jpg",d_venn:"sample-d-venn.jpg",gr_indep:"sample-gr-indep.jpg",hunt:"sample-hunt.jpg",lp_stages:"sample-lp-stages.jpg",pduse_full:"sample-pduse-full.jpg",rep_wide:"sample-rep-wide.jpg",rufus_wrong:"sample-rufus-wrong.jpg",speakup:"sample-speakup.jpg",v_dtrain:"sample-v-dtrain.jpg",v_eepe:"sample-v-eepe.jpg",v_giran:"sample-v-giran.jpg",v_helm:"sample-v-helm.jpg",v_innov:"sample-v-innov.jpg",v_pdres:"sample-v-pdres.jpg",v_research:"sample-v-research.jpg",v_wimpact:"sample-v-wimpact.jpg",vocab:"sample-vocab.jpg"};
 // sample pop-ups: [image, label]
@@ -372,9 +374,9 @@ const GALLERY={
  progres:["Programme research",[["v_pdres","Pilot evidence · coded with the PDUSE observation protocol"],["d_venn","Research behind Coraline · three conditions for genuine critical thinking"],["d_lens","PDUSE and ERS · the student's and the designer's journeys"],["d_traj","A trajectory map · knowledge, identity and community"],["d_stig","Stigmergic design · each subject leaves a trace"]]]
 };
 const SERVICES=[
- ["Leading learning",8,["Teaching and learning leadership","Interdisciplinary curriculum design","Programme monitoring and evaluation"]],
- ["Building capacity",13,["Teacher professional development","Digital learning resources","School tools and AI workflows"]],
- ["Connecting communities",12,["Community engagement programmes","Events and exhibitions"]]
+ ["Curriculum and learning design",8,["Interdisciplinary programme design","Interactive and accessible learning materials","Gamified learning experiences","Programme monitoring and evaluation"]],
+ ["Teacher development",13,["Professional learning workshops","Making writing visible","Adopting digital innovation","Teaching and learning leadership"]],
+ ["Educational technology and AI",11,["Report and assessment tools","Lesson planning automation","Classroom trackers","AI workflows for staff"]]
 ];
 const ART=[
  `<rect width="300" height="300" fill="${S}"/><path d="M90 260V130a60 60 0 0 1 120 0v130z" fill="${R}"/><path d="M110 260V140a40 40 0 0 1 80 0v120z" fill="${K}"/><path d="M125 260V150a25 25 0 0 1 50 0v110z" fill="${T}"/><circle cx="60" cy="70" r="5" fill="${W}"/><circle cx="240" cy="90" r="7" fill="${W}"/><rect y="260" width="300" height="40" fill="${W}"/>`,
@@ -396,7 +398,7 @@ const mqAcc=matchMedia("(max-width:700px)");let curTab=0;const placePanel=i=>{cu
 tabs.querySelectorAll(".tab").forEach((b,i)=>{b.addEventListener("click",()=>show(i));b.addEventListener("keydown",e=>{const d=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0;if(d){const n=(i+d+GROUPS.length)%GROUPS.length;show(n);tabs.children[n].focus()}})});
 show(0);
 const nio=new IntersectionObserver(es=>{if(es[0].isIntersecting){tabs.classList.add("nudge");nio.disconnect()}},{threshold:.6});nio.observe(tabs);
-const renderSkills=()=>{$("skGrid").innerHTML=SKILLS.map(([t,ai,ex],i)=>`<article class="sk2"><div class="art${MESHY[i+8]?" mz":""}">${MESHY[i+8]?`<img src="${MESHY[i+8]}" alt="">`:`<svg viewBox="0 25 300 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${ART[ai]}</svg>`}</div><div class="body"><h3>${esc(t)}</h3><div class="ex">${ex.map(([n,u,num,lab])=>{const extra=num?` <em class="n">· ${esc(num)}${lab?" "+esc(lab):""}</em>`:"";return u.startsWith("#g:")&&GALLERY[u.slice(3)]?`<button type="button" class="gl" data-g="${u.slice(3)}" data-sample="${esc(n)}">${esc(n)}${extra}<i aria-hidden="true">+</i></button>`:u?`<a href="${esc(u)}" target="_blank" rel="noopener" data-sample="${esc(n)}">${esc(n)}${extra} ↗</a>`:`<span>${esc(n)}${extra}</span>`}).join("")}</div></div></article>`).join("");
+const renderSkills=()=>{$("skGrid").innerHTML=SKILLS.map(([t,ai,ex,mz],i)=>`<article class="sk2"><div class="art${MESHY[mz]?" mz":""}">${MESHY[mz]?`<img src="${MESHY[mz]}" alt="">`:`<svg viewBox="0 25 300 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${ART[ai]}</svg>`}</div><div class="body"><h3>${esc(t)}</h3><div class="ex">${ex.map(([n,u,num,lab])=>{const extra=num?` <em class="n">· ${esc(num)}${lab?" "+esc(lab):""}</em>`:"";return u.startsWith("#g:")&&GALLERY[u.slice(3)]?`<button type="button" class="gl" data-g="${u.slice(3)}" data-sample="${esc(n)}">${esc(n)}${extra}<i aria-hidden="true">+</i></button>`:u?`<a href="${esc(u)}" target="_blank" rel="noopener" data-sample="${esc(n)}">${esc(n)}${extra} ↗</a>`:`<span>${esc(n)}${extra}</span>`}).join("")}</div></div></article>`).join("");
  };
 
 const lb=$("lb"),lbImg=$("lbImg"),lbCap=$("lbCap"),lbT=$("lbT"),lbN=$("lbN");let lbG=null,lbI=0,lbFrom=null;
