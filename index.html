@@ -180,12 +180,12 @@ footer{padding:22px max(5vw,16px)}
 .sk2 h3{font-size:19px;font-weight:700;color:var(--teal)}
 .ex{display:flex;flex-wrap:wrap;gap:8px}
 .ex a,.ex span{font-size:14px;font-weight:700;padding:7px 12px;border-radius:999px;text-decoration:none;box-shadow:inset 0 0 0 2px var(--sky);color:var(--ink)}
-.ex a{background:var(--peri);color:#fff;box-shadow:none}
-.ex .gl{display:inline-flex;align-items:center;gap:8px;font:700 14px Raleway,sans-serif;padding:7px 8px 7px 12px;border-radius:999px;border:0;background:var(--peri);color:#fff;cursor:pointer;transition:transform .2s,background .2s}
+.ex a{background:var(--peri);color:#16302B;box-shadow:none}
+.ex .gl{display:inline-flex;align-items:center;gap:8px;font:700 14px Raleway,sans-serif;padding:7px 8px 7px 12px;border-radius:999px;border:0;background:var(--peri);color:#16302B;cursor:pointer;transition:transform .2s,background .2s}
 .ex a,.ex span,.ex .gl{text-align:left;justify-content:flex-start;line-height:1.25}
 .ex .gl i{flex:none;margin-left:auto}
-.ex .gl i{font-style:normal;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#fff;color:var(--peri);font-size:15px;line-height:1}
-.ex .gl:hover,.ex .gl:focus-visible{background:var(--teal);transform:translateY(-2px)}.ex .gl:hover i{color:var(--teal)}
+.ex .gl i{font-style:normal;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#fff;color:#16302B;font-size:15px;line-height:1}
+.ex .gl:hover,.ex .gl:focus-visible{background:var(--teal);color:#fff;transform:translateY(-2px)}.ex .gl:hover i{color:var(--teal)}
 .lb{position:fixed;inset:0;z-index:100;background:rgba(43,76,70,.82);display:grid;place-items:center;padding:20px;animation:lbf .25s}
 .lb[hidden]{display:none}
 @keyframes lbf{from{opacity:0}}
@@ -253,9 +253,8 @@ footer{padding:22px max(5vw,16px)}
 <p class="trust"><span class="cap">Works across</span>British, Cambridge, Edexcel, American and Egyptian curricula</p>
 </div>
 <div class="right">
-<p class="q">Context and budget fit</p>
 <div class="circle"><img src="portrait.jpg" alt="Lyla El-Gueretly" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></div>
-<a class="pill" href="#services">See how</a>
+<a class="pill" href="#services">Context and budget fit →</a>
 </div>
 </header>
 
@@ -263,7 +262,7 @@ footer{padding:22px max(5vw,16px)}
 <div class="stat c-teal"><b>20+</b><span class="cap">Years</span></div>
 <div class="stat c-peach"><b>6</b><span class="cap">Schools</span></div>
 <div class="stat c-sky"><b>11</b><span class="cap">Organisations</span></div>
-<div class="stat c-peri"><b id="statSamples">18</b><span class="cap">Samples</span></div>
+<div class="stat c-peri"><b>250</b><span class="cap">Volunteers organised</span></div>
 </div>
 
 <section class="band" id="who" aria-labelledby="whoH"><div class="in"><h2 class="sec" id="whoH">Who I am</h2><div class="tabs" role="tablist" aria-label="Who I am" id="tabs"></div><div class="panelx" role="tabpanel" id="panel" tabindex="0"></div></div></section>
@@ -398,7 +397,7 @@ tabs.querySelectorAll(".tab").forEach((b,i)=>{b.addEventListener("click",()=>sho
 show(0);
 const nio=new IntersectionObserver(es=>{if(es[0].isIntersecting){tabs.classList.add("nudge");nio.disconnect()}},{threshold:.6});nio.observe(tabs);
 const renderSkills=()=>{$("skGrid").innerHTML=SKILLS.map(([t,ai,ex],i)=>`<article class="sk2"><div class="art${MESHY[i+8]?" mz":""}">${MESHY[i+8]?`<img src="${MESHY[i+8]}" alt="">`:`<svg viewBox="0 25 300 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${ART[ai]}</svg>`}</div><div class="body"><h3>${esc(t)}</h3><div class="ex">${ex.map(([n,u,num,lab])=>{const extra=num?` <em class="n">· ${esc(num)}${lab?" "+esc(lab):""}</em>`:"";return u.startsWith("#g:")&&GALLERY[u.slice(3)]?`<button type="button" class="gl" data-g="${u.slice(3)}" data-sample="${esc(n)}">${esc(n)}${extra}<i aria-hidden="true">+</i></button>`:u?`<a href="${esc(u)}" target="_blank" rel="noopener" data-sample="${esc(n)}">${esc(n)}${extra} ↗</a>`:`<span>${esc(n)}${extra}</span>`}).join("")}</div></div></article>`).join("");
- $("statSamples").textContent=SKILLS.reduce((a,x)=>a+x[2].length,0)};
+ };
 
 const lb=$("lb"),lbImg=$("lbImg"),lbCap=$("lbCap"),lbT=$("lbT"),lbN=$("lbN");let lbG=null,lbI=0,lbFrom=null;
 const lbZ=$("lbZ");const lbUnzoom=()=>{lbZ.classList.remove("z");lbImg.style.width="";$("lbH").textContent="Click the picture to zoom"};
