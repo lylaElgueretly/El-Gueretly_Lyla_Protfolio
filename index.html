@@ -240,12 +240,13 @@ footer{padding:22px max(5vw,16px)}
 .pbx{display:grid;grid-template-columns:minmax(220px,340px) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}.pbx img{width:100%;height:auto;display:block}.pbl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.pbl li:last-child{grid-column:span 2}.pbl li{border-radius:18px;padding:18px 20px;font-weight:800;font-size:clamp(16px,1.5vw,19px);line-height:1.25;color:#16302B;min-height:84px;display:flex;align-items:center}.pb-peach{background:var(--peach)}.pb-sky{background:var(--sky)}.pb-teal{background:var(--teal);color:#fff!important}.pb-white{background:#fff;box-shadow:inset 0 0 0 2px var(--sky)}@media(max-width:900px){.pbx{grid-template-columns:minmax(0,1fr);justify-items:center}.pbx img{width:min(220px,60vw)}.pbl{grid-template-columns:repeat(2,minmax(0,1fr));width:100%}}@media(max-width:480px){.pbl li{font-size:15px;padding:14px;min-height:72px}}
 .hero .focus{margin-top:12px;font-size:clamp(14px,1.2vw,16px);font-weight:700;letter-spacing:.02em;color:var(--teal)}.story{max-width:880px;margin:clamp(24px,3vw,36px) auto 0;font-size:clamp(17px,1.5vw,20px);line-height:1.6;color:#16302B;text-align:center}@media(min-width:901px){.skl{grid-template-columns:repeat(3,minmax(0,1fr))}.sk2 .art{aspect-ratio:2/1}}.ex{flex-direction:column;align-items:flex-start}.csub{font-size:clamp(16px,1.4vw,19px);line-height:1.5;margin-top:10px;color:var(--ink)}
 .whohead{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;margin-bottom:clamp(28px,4vw,48px)}.whohead .sec{margin:0!important;white-space:nowrap}.whohead .story{margin:0;max-width:none;text-align:left;font-size:clamp(17px,1.5vw,20px);padding-left:clamp(20px,2.4vw,32px);border-left:4px solid var(--peach)}@media(max-width:900px){.whohead{grid-template-columns:minmax(0,1fr)}.whohead .story{padding-left:16px}}
+.panelx li.pg b{display:block;color:var(--teal);font-size:11.5px;margin-bottom:3px}.panelx li.pg{font-weight:600}
 </style>
 </head>
 <body>
 <nav aria-label="Sections">
 <a class="me" href="#top">Lyla El‑Gueretly</a>
-<a href="#who">Who I am</a><a href="#problems">Problems</a><a href="#services">Services</a><a href="#skills">Samples</a><a href="#contact">Contact</a>
+<a href="#who">Who I am</a><a href="#problems">Solutions</a><a href="#services">Services</a><a href="#skills">Samples</a><a href="#contact">Contact</a>
 </nav>
 
 <header class="hero" id="top">
@@ -335,7 +336,7 @@ const ICON=[
 // Meshy images by number: add each new one here
 const MESHY={2:"icon-02.png",3:"icon-03.png",4:"icon-04.png",5:"icon-05.png",6:"icon-06.png",7:"icon-07.png",8:"icon-08.png",9:"icon-09.png",10:"icon-10.png",11:"icon-11.png",12:"icon-12.png",13:"icon-13.png",14:"icon-14.png",15:"icon-15.png"};
 const GROUPS=[
- ["Partnered with",1,["USAID","Friedrich Ebert Stiftung","EBWA, BPW and AFRAWE","Mansour Foundation and Takween","Helm","AYB-SD","350.org","GiranApp"]],
+ ["Partnered with",1,[["Entrepreneurship training","AYB-SD and Friedrich Ebert Stiftung"],["Public spaces","Mansour Foundation and Takween"],["Disability inclusion","Helm"],["Climate action","350.org"],["Education linkage","USAID"],["Women in business","EBWA, BPW and AFRAWE"]]],
  ["Taught at",0,["International Kingdom College","Maadi Narmer School","The British School of Egypt","Global Paradigm International School","Green Valley School","Nafas School of Agroculinary Arts and Science"]],
  ["Studied at",3,["University of South Wales","Harvard Kennedy School","American University in Cairo","Helwan University","CDUE","UNICEF","Cambridge International","SWIRL"]],
  ["Awarded by",5,["MIT Pan Arab Startup Forum","Startup Weekend","Cairo Service Jam","Harvard Kennedy School","Supreme Council of Antiquities","Minister of Tourism","Entreprenelle"]],
@@ -394,7 +395,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const $=id=>document.getElementById(id);
 const tabs=$("tabs"),panel=$("panel");
 tabs.innerHTML=GROUPS.map(([t,ic],i)=>`<button class="tab" style="--i:${i}" role="tab" id="tab${i}" aria-controls="panel" aria-selected="${i===0}" tabindex="${i===0?0:-1}" type="button"><span class="dot">${MESHY[i+2]?`<img src="${MESHY[i+2]}" alt="">`:`<span class="num" title="Meshy image ${i+2}">${i+2}</span><svg viewBox="0 0 96 96" aria-hidden="true">${ICON[ic]}</svg>`}</span><span class="l">${esc(t)}</span></button>`).join("");
-const show=i=>{tabs.querySelectorAll(".tab").forEach((b,j)=>{b.setAttribute("aria-selected",j===i);b.tabIndex=j===i?0:-1});panel.setAttribute("aria-labelledby","tab"+i);panel.innerHTML=`<ul>${GROUPS[i][2].map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;placePanel(i)};
+const show=i=>{tabs.querySelectorAll(".tab").forEach((b,j)=>{b.setAttribute("aria-selected",j===i);b.tabIndex=j===i?0:-1});panel.setAttribute("aria-labelledby","tab"+i);panel.innerHTML=`<ul>${GROUPS[i][2].map(x=>Array.isArray(x)?`<li class="pg"><span><b class="cap">${esc(x[0])}</b>${esc(x[1])}</span></li>`:`<li>${esc(x)}</li>`).join("")}</ul>`;placePanel(i)};
 const mqAcc=matchMedia("(max-width:700px)");let curTab=0;const placePanel=i=>{curTab=i;const b=$("tab"+i);if(mqAcc.matches){b.after(panel)}else if(panel.parentNode!==tabs.parentNode||panel.previousElementSibling!==tabs){tabs.after(panel)}};mqAcc.addEventListener("change",()=>placePanel(curTab));
 tabs.querySelectorAll(".tab").forEach((b,i)=>{b.addEventListener("click",()=>show(i));b.addEventListener("keydown",e=>{const d=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0;if(d){const n=(i+d+GROUPS.length)%GROUPS.length;show(n);tabs.children[n].focus()}})});
 show(0);
