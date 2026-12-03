@@ -266,8 +266,8 @@ footer{padding:22px max(5vw,16px)}
 <div>
 <form class="cform" id="cform" novalidate>
 <label for="fName">Name</label><input id="fName" name="name" autocomplete="name" required>
-<label for="fEmail">Email</label><input id="fEmail" name="email" type="email" autocomplete="email" required>
-<label for="fMsg">Message</label><textarea id="fMsg" name="message" rows="4" placeholder="How can I help? Add your phone or WhatsApp and school if you like" required></textarea>
+<label for="fEmail">Email and/or phone</label><input id="fEmail" name="email" type="text" autocomplete="email" required>
+<label for="fMsg">Message</label><textarea id="fMsg" name="message" rows="4" placeholder="How can I help?" required></textarea>
 <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 <button class="send" type="submit">Send message</button>
 <p class="cstatus" id="cstatus" role="status"></p>
@@ -415,9 +415,9 @@ document.addEventListener("click",e=>{const a=e.target.closest("a[data-sample]")
 const form=$("cform"),cs=$("cstatus");
 form.addEventListener("submit",async e=>{e.preventDefault();cs.className="cstatus";
  const d=Object.fromEntries(new FormData(form));if(d._honey)return;
- if(!d.name.trim()||!/^\S+@\S+\.\S+$/.test(d.email)||!d.message.trim()){cs.textContent="Please add your name, a valid email and a message.";cs.classList.add("err");return}
+ if(!d.name.trim()||!(/\S+@\S+\.\S+/.test(d.email)||/\d[\d\s()+]{6,}/.test(d.email))||!d.message.trim()){cs.textContent="Please add your name, an email or phone number, and a message.";cs.classList.add("err");return}
  const b=form.querySelector(".send");b.disabled=true;cs.textContent="Sending…";
- try{const r=await fetch(`https://formsubmit.co/ajax/${SETTINGS.contactEmail}`,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({name:d.name,email:d.email,phone:d.phone||"",organisation:d.organisation||"",message:d.message,_subject:"Portfolio message from "+d.name,_template:"table",_captcha:"false"})});
+ try{const r=await fetch(`https://formsubmit.co/ajax/${SETTINGS.contactEmail}`,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(Object.assign({name:d.name,contact:d.email.trim(),message:d.message,_subject:"Portfolio message from "+d.name,_template:"table",_captcha:"false"},(d.email.match(/\S+@\S+\.[^\s,;/]+/)||[]).length?{email:d.email.match(/\S+@\S+\.[^\s,;/]+/)[0]}:{}))});
   const j=await r.json().catch(()=>({}));if(!r.ok||String(j.success)==="false")throw new Error(j.message||("status "+r.status));
   form.reset();cs.textContent="Thank you, your message has been sent.";cs.classList.add("ok");track("message sent")}
  catch(err){const why=err&&err.message?` (${err.message})`:"";cs.textContent="Sorry, it didn’t send"+why+". Please email me directly at "+SETTINGS.contactEmail+".";cs.classList.add("err")}
