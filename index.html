@@ -218,6 +218,7 @@ footer{padding:22px max(5vw,16px)}
 .cform label{font-size:13px;font-weight:700;color:var(--teal)}
 .cform input,.cform textarea{font:500 16px Raleway,sans-serif;color:var(--ink);border:2px solid var(--sky);border-radius:12px;padding:10px 12px;margin-bottom:6px;width:100%}
 .cform input:focus,.cform textarea:focus{outline:none;border-color:var(--peri)}
+.cform textarea::placeholder{color:#8aa39d;font-weight:500}
 .cform .hp{position:absolute;left:-9999px;width:1px;height:1px}
 .send{min-height:46px;border:0;border-radius:999px;background:var(--red);color:#fff;font:800 13px Raleway,sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
 .send:disabled{opacity:.6;cursor:wait}
@@ -266,7 +267,9 @@ footer{padding:22px max(5vw,16px)}
 <form class="cform" id="cform" novalidate>
 <label for="fName">Name</label><input id="fName" name="name" autocomplete="name" required>
 <label for="fEmail">Email</label><input id="fEmail" name="email" type="email" autocomplete="email" required>
-<label for="fMsg">Message</label><textarea id="fMsg" name="message" rows="4" required></textarea>
+<label for="fPhone">Phone or WhatsApp (optional)</label><input id="fPhone" name="phone" type="tel" autocomplete="tel">
+<label for="fOrg">School or organisation (optional)</label><input id="fOrg" name="organisation" autocomplete="organization">
+<label for="fMsg">Message</label><textarea id="fMsg" name="message" rows="4" placeholder="How can I help, and the best way and time to reach you" required></textarea>
 <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 <button class="send" type="submit">Send message</button>
 <p class="cstatus" id="cstatus" role="status"></p>
@@ -416,7 +419,7 @@ form.addEventListener("submit",async e=>{e.preventDefault();cs.className="cstatu
  const d=Object.fromEntries(new FormData(form));if(d._honey)return;
  if(!d.name.trim()||!/^\S+@\S+\.\S+$/.test(d.email)||!d.message.trim()){cs.textContent="Please add your name, a valid email and a message.";cs.classList.add("err");return}
  const b=form.querySelector(".send");b.disabled=true;cs.textContent="Sending…";
- try{const r=await fetch(`https://formsubmit.co/ajax/${SETTINGS.contactEmail}`,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({name:d.name,email:d.email,message:d.message,_subject:"Portfolio message from "+d.name,_template:"table",_captcha:"false"})});
+ try{const r=await fetch(`https://formsubmit.co/ajax/${SETTINGS.contactEmail}`,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({name:d.name,email:d.email,phone:d.phone||"",organisation:d.organisation||"",message:d.message,_subject:"Portfolio message from "+d.name,_template:"table",_captcha:"false"})});
   const j=await r.json().catch(()=>({}));if(!r.ok||String(j.success)==="false")throw new Error(j.message||("status "+r.status));
   form.reset();cs.textContent="Thank you, your message has been sent.";cs.classList.add("ok");track("message sent")}
  catch(err){const why=err&&err.message?` (${err.message})`:"";cs.textContent="Sorry, it didn’t send"+why+". Please email me directly at "+SETTINGS.contactEmail+".";cs.classList.add("err")}
