@@ -228,6 +228,13 @@ footer{padding:22px max(5vw,16px)}
 .ex .n{font-style:normal;font-weight:500;opacity:.85}
 @media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr);min-height:0}.hero .left{text-align:center;align-items:center}.posters{grid-template-columns:repeat(2,minmax(0,1fr))}.span3,.span2,.span4{grid-column:span 1}.probs,.work{grid-template-columns:repeat(2,minmax(0,1fr))}.cycle{grid-template-columns:repeat(2,minmax(0,1fr))}.contact .in{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}}
 @media(max-width:600px){nav .me{display:none}.posters{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.prob.wide{grid-column:span 2}}
+@media(max-width:700px){
+.tabs{grid-template-columns:minmax(0,1fr);gap:10px;margin-bottom:0}
+.tab{flex-direction:row;justify-content:flex-start;gap:16px;padding:0;font-size:17px;text-align:left}
+.tab .dot{width:64px;flex:none}
+.tab[aria-selected=true]:after{display:none}
+.tabs .panelx{grid-column:1/-1;margin:2px 0 10px}
+}
 </style>
 </head>
 <body>
@@ -341,27 +348,27 @@ const SKILLS=[
  ["Partnerships",2,[["Helm inclusion training","#g:helm"],["Public spaces consortium","#g:consortium"]]],
  ["Research and evidence",4,[["Making the invisible visible","#g:invisible"],["EdTech research","#g:techres"],["Programme research","#g:progres"]]]
 ];
-const SHOT={rufus_wrong:"sample-rufus-wrong.jpg",canterville_art:"sample-canterville-art.jpg",audio:"sample-audio.jpg",vocab:"sample-vocab.jpg",fill:"sample-fill.jpg",colon:"sample-colon.jpg",buildup:"sample-buildup.jpg",classwork:"sample-classwork.jpg",behaviour:"sample-behaviour.jpg",sharing:"sample-sharing.jpg",homework:"sample-homework.jpg",aerial350:"sample-aerial350.jpg",pduse_full:"sample-pduse-full.jpg",ya7a:"sample-ya7a.jpg",ya7b:"sample-ya7b.jpg",v_pdres:"sample-v-pdres.jpg",v_dtrain:"sample-v-dtrain.jpg",v_wimpact:"sample-v-wimpact.jpg",v_helm:"sample-v-helm.jpg",v_eepe:"sample-v-eepe.jpg",beeposter:"sample-beeposter.jpg",speakup:"sample-speakup.jpg",v_comp:"sample-v-comp.jpg",v_innov:"sample-v-innov.jpg",v_writing:"sample-v-writing.jpg",v_research:"sample-v-research.jpg",d_venn:"sample-d-venn.jpg",d_lens:"sample-d-lens.jpg",d_traj:"sample-d-traj.jpg",d_stig:"sample-d-stig.jpg",lp_lesson:"sample-lp-lesson.jpg",lp_app:"sample-lp-app.jpg",lp_plan:"sample-lp-plan.jpg",consortium:"sample-consortium.jpg",gr_guided:"sample-gr-guided.jpg",gr_scaffold:"sample-gr-scaffold.jpg",gr_indep:"sample-gr-indep.jpg",rep_form:"sample-rep-form.jpg",rep_comment:"sample-rep-comment.jpg",cor_garden:"sample-cor-garden.jpg",cor_clue:"sample-cor-clue.jpg",cor_flat:"sample-cor-flat.jpg",pduse_model:"sample-pduse-model.jpg",pduse_chain:"sample-pduse-chain.jpg",pduse_sessions:"sample-pduse-sessions.jpg",pduse_exhibit:"sample-pduse-exhibit.jpg",pduse_cycle:"sample-pduse-cycle.jpg"};
+const SHOT={aerial350:"sample-aerial350.jpg",beeposter:"sample-beeposter.jpg",behaviour:"sample-behaviour.jpg",buildup:"sample-buildup.jpg",canterville_art:"sample-canterville-art.jpg",classwork:"sample-classwork.jpg",consortium:"sample-consortium.jpg",cor_garden:"sample-cor-garden.jpg",d_lens:"sample-d-lens.jpg",gr_indep:"sample-gr-indep.jpg",lp_app:"sample-lp-app.jpg",pduse_exhibit:"sample-pduse-exhibit.jpg",rep_form:"sample-rep-form.jpg",rufus_wrong:"sample-rufus-wrong.jpg",speakup:"sample-speakup.jpg",v_dtrain:"sample-v-dtrain.jpg",v_eepe:"sample-v-eepe.jpg",v_helm:"sample-v-helm.jpg",v_innov:"sample-v-innov.jpg",v_pdres:"sample-v-pdres.jpg",v_research:"sample-v-research.jpg",v_wimpact:"sample-v-wimpact.jpg",vocab:"sample-vocab.jpg"};
 // sample pop-ups: [image, label]
 const GALLERY={
- pduse:["Interdisciplinary programme",[["v_pdres","Pilot evidence · 81% of students showed genuine thinking"],["v_dtrain","Leadership · training one designer per school to deliver PDUSE"],["pduse_full","Example: Coraline tunnel pilot · 10 subjects · complete design"],["pduse_model","Coraline · PDUSE model"],["pduse_chain","Coraline · translation chain across subjects"],["pduse_sessions","Coraline · subject sessions"],["pduse_exhibit","Coraline · exhibition and community opening"],["pduse_cycle","Coraline · role of language"]]],
- rufus:["Interactive teacher materials",[["rufus_wrong","Example: a teacher's revision sheet turned into Rufus revision · responding to a wrong answer"]]],
- canterville:["Accessible textbooks",[["canterville_art","Example: The Canterville Ghost · visual"],["audio","Auditory · the extract read aloud"],["vocab","Interactive · self paced vocabulary match with instant feedback"],["fill","Interactive · self paced fill in the blanks with instant feedback"]]],
- game:["Gamification",[["cor_garden","Example: Coraline chapter 1 · explore the garden for clues"],["cor_clue","Coraline chapter 1 · each clue opens a reading task"],["cor_flat","Coraline chapter 1 · Coraline's flat, one of five places to explore"]]],
- reports:["Report comment generator",[["rep_form","Choose subject, year and bands for each student"],["rep_comment","A full comment to school specification: 500 characters, three sections · sample name"]]],
- consortium:["Public spaces consortium",[["consortium","Takween, Giran and Terous · concept note 2016"]]],
- giran:["GiranApp",[["consortium","GiranApp · mobilising residents and unions to work with local officials on their public spaces"]]],
- comp:["Whole school competitions",[["v_comp","Spelling Bee and Speak Up · scaled across key stages with a succession plan"],["beeposter","Spelling Bee · KS3 in year 1, then KS2 and KS1 in year 2"],["speakup","Speak Up · your voice, your ideas, your chance to make a difference"]]],
- planner:["Lesson planner",[["lp_lesson","1 · The lesson, designed in HTML: Colon Power"],["lp_app","2 · Plan Filler: the school template plus the lesson content"],["lp_plan","3 · The Week 11 plan: five lessons extracted from their materials, with the colon lesson on Wednesday"]]],
- innov:["Innovation adoption",[["v_innov","Two paths: I build it, or I train teachers to build it · adopted by 10 teachers"]]],
- writing:["Making writing visible",[["v_writing","Workshops I lead · teachers learn to model a writer's thinking"],["v_wimpact","Impact · writing quality, weakest writers, engagement and trust"],["ya7a","Young Authors display, Class 7A · each student's book linked by QR code · photos, names and codes hidden for privacy"],["ya7b","Young Authors display, Class 7B · photos, names and codes hidden for privacy"]]],
- techres:["Technology integration research",[["v_research","Research proposal · technology integration in Cairo's international schools"]]],
- progres:["Programme research",[["v_pdres","Pilot evidence · coded with the PDUSE observation protocol"],["d_venn","Research behind Coraline · three conditions for genuine critical thinking"],["d_lens","PDUSE and ERS · the student's and the designer's journeys"],["d_traj","A trajectory map · knowledge, identity and community"],["d_stig","Stigmergic design · each subject leaves a trace"]]],
- helm:["Helm inclusion training",[["v_helm","Helm, an organisation for disability inclusion · behaviour training paid for with volunteer work"]]],
- eepe:["Entrepreneurship training",[["v_eepe","Environmental and entrepreneurship literacy · EEPE for AYB-SD"]]],
- trackers:["Classroom trackers",[["homework","Homework tracker · mark each student in a few taps"],["classwork","Classwork tracker · every student on one screen"],["behaviour","Behaviour tracker · one click, one occurrence"],["sharing","Behaviour tracker · live read only view for pastoral"]]],
+ pduse:["Interdisciplinary programme",[["v_pdres","Pilot evidence · 81% of students showed genuine thinking"],["pduse_exhibit","Example: Coraline tunnel pilot · 10 subjects, one exhibition"],["v_dtrain","Leadership · a method others can be trained to deliver"]]],
+ comp:["Whole school competitions",[["beeposter","Spelling Bee · from KS3 to the whole school"],["speakup","Speak Up · student voice for change"]]],
+ rufus:["Interactive teacher materials",[["rufus_wrong","Example: a teacher's revision sheet turned into a game"]]],
+ canterville:["Accessible textbooks",[["canterville_art","Example: The Canterville Ghost · visual"],["vocab","Interactive · self paced with instant feedback"]]],
+ game:["Gamification",[["cor_garden","Example: Coraline chapter 1 · explore the garden for clues"]]],
+ reports:["Report comment generator",[["rep_form","Consistent, tailored report comments to school specification"]]],
+ planner:["Lesson planner",[["lp_app","From lesson materials to the weekly plan template in one step"]]],
+ trackers:["Classroom trackers",[["classwork","Classwork tracker · every student on one screen"],["behaviour","Behaviour tracker · one click, one occurrence"]]],
  aerial350:["Volunteer mobilisation",[["aerial350","Example: 350.org aerial art · Egypt's contribution · 250 volunteers managed"]]],
- invisible:["Making the invisible visible",[["buildup","Scaffolding then gradual release · 1 model: the writer's moves numbered"],["gr_guided","2 guided: students find the moves in the model"],["gr_scaffold","3 scaffolded: students write with a sentence frame"],["gr_indep","4 independent: the scaffold is removed"],["colon","The same genre based approach in non-fiction · the colon in a report"]]]
+ giran:["GiranApp",[["consortium","GiranApp · residents and local officials working on their public spaces"]]],
+ consortium:["Public spaces consortium",[["consortium","Takween, Giran and Terous · concept note 2016"]]],
+ helm:["Helm inclusion training",[["v_helm","Helm, an organisation for disability inclusion · behaviour training paid for with volunteer work"]]],
+ innov:["Innovation adoption",[["v_innov","Two paths to digital learning · adopted by 10 teachers"]]],
+ writing:["Making writing visible",[["v_wimpact","Workshops I lead · what changed in the classroom"]]],
+ eepe:["Entrepreneurship training",[["v_eepe","Environmental and entrepreneurship literacy · EEPE for AYB-SD"]]],
+ invisible:["Making the invisible visible",[["buildup","Scaffolding then gradual release · the writer's moves made visible"],["gr_indep","Until the scaffold is removed"]]],
+ techres:["EdTech research",[["v_research","Research proposal · technology integration in Cairo's international schools"]]],
+ progres:["Programme research",[["v_pdres","Pilot evidence · coded with the PDUSE observation protocol"],["d_lens","PDUSE and ERS · the student's and the designer's journeys"]]]
 };
 const SERVICES=[
  ["Leading learning",8,["Teaching and learning leadership","Interdisciplinary curriculum design","Programme monitoring and evaluation"]],
@@ -383,7 +390,8 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const $=id=>document.getElementById(id);
 const tabs=$("tabs"),panel=$("panel");
 tabs.innerHTML=GROUPS.map(([t,ic],i)=>`<button class="tab" style="--i:${i}" role="tab" id="tab${i}" aria-controls="panel" aria-selected="${i===0}" tabindex="${i===0?0:-1}" type="button"><span class="dot">${MESHY[i+2]?`<img src="${MESHY[i+2]}" alt="">`:`<span class="num" title="Meshy image ${i+2}">${i+2}</span><svg viewBox="0 0 96 96" aria-hidden="true">${ICON[ic]}</svg>`}</span><span class="l">${esc(t)}</span></button>`).join("");
-const show=i=>{tabs.querySelectorAll(".tab").forEach((b,j)=>{b.setAttribute("aria-selected",j===i);b.tabIndex=j===i?0:-1});panel.setAttribute("aria-labelledby","tab"+i);panel.innerHTML=`<ul>${GROUPS[i][2].map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`};
+const show=i=>{tabs.querySelectorAll(".tab").forEach((b,j)=>{b.setAttribute("aria-selected",j===i);b.tabIndex=j===i?0:-1});panel.setAttribute("aria-labelledby","tab"+i);panel.innerHTML=`<ul>${GROUPS[i][2].map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;placePanel(i)};
+const mqAcc=matchMedia("(max-width:700px)");let curTab=0;const placePanel=i=>{curTab=i;const b=$("tab"+i);if(mqAcc.matches){b.after(panel)}else if(panel.parentNode!==tabs.parentNode||panel.previousElementSibling!==tabs){tabs.after(panel)}};mqAcc.addEventListener("change",()=>placePanel(curTab));
 tabs.querySelectorAll(".tab").forEach((b,i)=>{b.addEventListener("click",()=>show(i));b.addEventListener("keydown",e=>{const d=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0;if(d){const n=(i+d+GROUPS.length)%GROUPS.length;show(n);tabs.children[n].focus()}})});
 show(0);
 const nio=new IntersectionObserver(es=>{if(es[0].isIntersecting){tabs.classList.add("nudge");nio.disconnect()}},{threshold:.6});nio.observe(tabs);
