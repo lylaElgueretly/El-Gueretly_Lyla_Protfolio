@@ -332,7 +332,8 @@ nav a,nav .me{font-size:12px!important;font-weight:700!important;letter-spacing:
 const SETTINGS={
   contactEmail:"lylaelgueretly@gmail.com", // where contact-form messages go (FormSubmit)
   sheetCsvUrl:"",   // your Google Sheet "Publish to web" CSV link; leave "" to use the built-in samples
-  goatcounter:"lylaelgueretlyportfolio"    // your GoatCounter code, e.g. "lyla" for lyla.goatcounter.com; leave "" for no statistics
+  goatcounter:"lylaelgueretlyportfolio",    // your GoatCounter code, e.g. "lyla" for lyla.goatcounter.com; leave "" for no statistics
+  visitorLog:""   // your Google Apps Script web app link (ends in /exec); leave "" to switch the visitor log off
 };
 /* ===================================================== */
 {
@@ -453,7 +454,27 @@ if(SETTINGS.sheetCsvUrl){fetch(SETTINGS.sheetCsvUrl).then(r=>{if(!r.ok)throw 0;r
  const by={};rows.forEach(r=>{const sk=(r[col("skill")]||"").trim(),n=(r[col("sample")]||"").trim();if(!sk||!n)return;(by[sk]=by[sk]||[]).push([n,(r[col("link")]||"").trim(),(r[col("number")]||"").trim(),(r[col("label")]||"").trim()])});
  SKILLS.forEach(x=>{if(by[x[0]])x[2]=by[x[0]]});renderSkills()}).catch(()=>{})}
 /* visitor statistics (GoatCounter): visits, sample clicks, messages sent */
-const track=n=>{try{window.goatcounter&&window.goatcounter.count({path:n,event:true})}catch(e){}};
+/* visitor log (Google Sheet): one random ID per device, so you can tell new visitors from returning ones. No names, no IP addresses.
+   Owner switch: open the site with #me at the end of the address to stop counting this device (in GoatCounter too). Do it again to undo. */
+const vlog=(()=>{
+const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},put=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}};
+if(location.hash==="#me"){const off=get("vl_me")!=="1";put("vl_me",off?"1":null);put("skipgc",off?"t":null);history.replaceState(null,"",location.pathname+location.search);alert(off?"This device is now excluded from your visitor statistics.":"This device is counted again.")}
+if(!SETTINGS.visitorLog||get("vl_me")==="1")return()=>{};
+let id=get("vl_id");if(!id){id="V-"+Math.random().toString(36).slice(2,8).toUpperCase();put("vl_id",id)}
+let n=+get("vl_n")||0,fresh=false;try{if(!sessionStorage.getItem("vl_s")){sessionStorage.setItem("vl_s","1");fresh=true}}catch(e){fresh=true}
+if(fresh){n++;put("vl_n",String(n))}
+const q=new URLSearchParams(location.search),tag=(q.get("ref")||q.get("v")||"").slice(0,60);if(tag&&!get("vl_ref"))put("vl_ref",tag);
+const ua=navigator.userAgent;
+const device=/iPhone/.test(ua)?"iPhone":/iPad/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)?"iPad":/Android/.test(ua)?(/Mobile/.test(ua)?"Android phone":"Android tablet"):/Windows/.test(ua)?"Windows computer":/Mac/.test(ua)?"Mac":/Linux/.test(ua)?"Linux computer":"Other";
+const browser=(/Edg\//.test(ua)?"Edge":/OPR\//.test(ua)?"Opera":/SamsungBrowser/.test(ua)?"Samsung Internet":/CriOS|Chrome\//.test(ua)?"Chrome":/FxiOS|Firefox\//.test(ua)?"Firefox":/Safari\//.test(ua)?"Safari":"Other")+(/FBAN|FBAV|Instagram|LinkedInApp/.test(ua)?" inside an app":"");
+let from="";try{from=document.referrer?new URL(document.referrer).hostname:""}catch(e){}
+const send=(event,detail)=>{const body=JSON.stringify({id,visit:n,event,detail:String(detail||""),tag:get("vl_ref")||tag,device,browser,screen:screen.width+"x"+screen.height,from});
+try{fetch(SETTINGS.visitorLog,{method:"POST",mode:"no-cors",keepalive:true,headers:{"Content-Type":"text/plain"},body})}catch(e){try{navigator.sendBeacon(SETTINGS.visitorLog,body)}catch(_){}}};
+if(fresh)send("visit","");
+let shown=Date.now();document.addEventListener("visibilitychange",()=>{if(document.hidden){const s=Math.round((Date.now()-shown)/1000);if(s>1)send("time",s)}else shown=Date.now()});
+return(event,detail)=>{if(event==="click"&&/^sample-/.test(detail)&&GALLERY[detail.slice(7)])detail=GALLERY[detail.slice(7)][0];send(event,detail)};
+})();
+const track=n=>{try{window.goatcounter&&window.goatcounter.count({path:n,event:true})}catch(e){}try{vlog(n==="message sent"?"message":"click",n)}catch(e){}};
 if(SETTINGS.goatcounter){const g=document.createElement("script");g.async=true;g.src="https://gc.zgo.at/count.js";g.dataset.goatcounter=`https://${SETTINGS.goatcounter}.goatcounter.com/count`;document.body.appendChild(g)}
 document.addEventListener("click",e=>{const a=e.target.closest("a[data-sample]");if(a)track("sample: "+a.dataset.sample);});
 /* contact form (FormSubmit) */

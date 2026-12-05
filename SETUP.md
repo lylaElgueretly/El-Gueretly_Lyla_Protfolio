@@ -45,3 +45,17 @@ From then on, edit the Google Sheet and the site updates by itself within a few 
 
 ## Sample pop-ups
 A sample whose Link is `#g:` plus a name (for example `#g:rufus`) opens a pop-up of close-up pictures instead of a link. Available names: rufus, canterville, homework, classwork, behaviour, invisible. The pictures are the `sample-*.jpg` files; upload them next to index.html.
+
+## 5. Visitor log (Google Sheet)
+
+Shows how many different people opened the portfolio, who came back, when, and what they clicked. Each phone or computer gets a random ID such as `V-7K2QXA`. No names and no IP addresses are collected.
+
+1. Create a new Google Sheet, for example "Portfolio visitors".
+2. Extensions › Apps Script. Delete what is there, paste the whole of `visitor-log.gs`, and save.
+3. Deploy › New deployment › type **Web app**. Execute as: **Me**. Who has access: **Anyone**. Deploy, then allow access when Google asks.
+4. Copy the Web app link (it ends in `/exec`) and paste it into `visitorLog` in `index.html`.
+5. On your phone and on your computer, open the portfolio with `#me` at the end of the address. A message confirms the device is excluded, from this log and from GoatCounter. Opening `#me` again counts the device again.
+
+The sheet makes three tabs by itself on the first visit: **Summary**, **Visitors** (one row per device: first seen, last seen, number of visits, minutes on site, what they opened) and **Log** (every visit and click with date and time, Cairo time).
+
+Optional: add `?ref=name` to a link you send, for example `...Protfolio/?ref=acme`, and that name appears in the Link tag column.
