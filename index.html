@@ -332,7 +332,7 @@ nav a,nav .me{font-size:12px!important;font-weight:700!important;letter-spacing:
 const SETTINGS={
   contactEmail:"lylaelgueretly@gmail.com", // where contact-form messages go (FormSubmit)
   sheetCsvUrl:"",   // your Google Sheet "Publish to web" CSV link; leave "" to use the built-in samples
-  goatcounter:""    // your GoatCounter code, e.g. "lyla" for lyla.goatcounter.com; leave "" for no statistics
+  goatcounter:"lylaelgueretlyportfolio"    // your GoatCounter code, e.g. "lyla" for lyla.goatcounter.com; leave "" for no statistics
 };
 /* ===================================================== */
 {
@@ -455,7 +455,8 @@ if(SETTINGS.sheetCsvUrl){fetch(SETTINGS.sheetCsvUrl).then(r=>{if(!r.ok)throw 0;r
 /* visitor statistics (GoatCounter): visits, sample clicks, messages sent */
 const track=n=>{try{window.goatcounter&&window.goatcounter.count({path:n,event:true})}catch(e){}};
 if(SETTINGS.goatcounter){const g=document.createElement("script");g.async=true;g.src="https://gc.zgo.at/count.js";g.dataset.goatcounter=`https://${SETTINGS.goatcounter}.goatcounter.com/count`;document.body.appendChild(g)}
-document.addEventListener("click",e=>{const a=e.target.closest("a[data-sample]");if(a)track("sample: "+a.dataset.sample)});
+document.addEventListener("click",e=>{const a=e.target.closest("a[data-sample]");if(a)track("sample: "+a.dataset.sample);const tb=e.target.closest(".tab");if(tb)track("who I am: "+tb.textContent.trim())});
+if("IntersectionObserver" in window){const seen=new Set();const io=new IntersectionObserver(es=>es.forEach(x=>{const id=x.target.id;if(x.isIntersecting&&!seen.has(id)){seen.add(id);track("section: "+id)}}),{threshold:.35});["who","problems","services","skills","contact"].forEach(id=>{const el=document.getElementById(id);if(el)io.observe(el)})}
 /* contact form (FormSubmit) */
 const form=$("cform"),cs=$("cstatus");
 form.addEventListener("submit",async e=>{e.preventDefault();cs.className="cstatus";
