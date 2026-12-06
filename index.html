@@ -271,12 +271,27 @@ nav a,nav .me{font-size:12px!important;font-weight:700!important;letter-spacing:
 .pbx img{width:96px!important;justify-self:center}
 @media(max-width:900px){.pbx{grid-template-columns:minmax(0,1fr)!important}.pbx img{width:72px!important}}
 @media(max-width:700px){.tab .dot{width:56px!important}}
+#voices{overflow:hidden}
+#voices .vbelt{overflow:hidden;width:100%;max-width:1152px;margin:0 auto}
+#voices .vtrack{display:flex;gap:18px;align-items:stretch;transition:transform .9s cubic-bezier(.65,0,.35,1)}
+#voices .vq{margin:0;flex:0 0 calc((100% - 18px)/2);background:#fff;border-radius:22px;padding:clamp(24px,3vw,36px);display:flex;flex-direction:column;gap:22px;position:relative;border-top:6px solid var(--peach)}
+#voices .vq::before{content:"";display:block;width:40px;height:31px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 34'%3E%3Cpath d='M0 34V20C0 8 6 1 17 0v7c-5 1-8 5-8 11h8v16zM26 34V20c0-12 6-19 17-20v7c-5 1-8 5-8 11h8v16z' fill='%2389A6EF'/%3E%3C/svg%3E") no-repeat center/contain}
+#voices blockquote{margin:0;font-size:16px;line-height:1.65;color:var(--ink);position:relative}
+#voices figcaption{margin-top:auto;display:flex;align-items:center;gap:14px;padding-top:18px;border-top:2px solid var(--sky)}
+#voices .tav{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:15px;flex:none}
+#voices h3{font-size:18px;font-weight:700;color:var(--teal);line-height:1.2}
+#voices .n{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);opacity:.6}
+#voices .vdots{display:flex;gap:10px;justify-content:center;margin-top:24px}
+#voices .vdots button{width:12px;height:12px;border-radius:50%;border:2px solid #fff;background:transparent;padding:0;cursor:pointer}
+#voices .vdots button.on{background:#fff}
+@media (max-width:760px){#voices .vq{flex-basis:100%}#voices .vtrack{align-items:flex-start}#voices .vbelt{transition:height .9s cubic-bezier(.65,0,.35,1)}}
+@media (prefers-reduced-motion:reduce){#voices .vtrack{transition:none}}
 </style>
 </head>
 <body>
 <nav aria-label="Sections">
 <a class="me" href="#top">Lyla El‑Gueretly</a>
-<a href="#who">Who I am</a><a href="#problems">Solutions</a><a href="#services">Expertise</a><a href="#skills">Samples</a><a href="#contact">Contact</a>
+<a href="#who">Who I am</a><a href="#problems">Solutions</a><a href="#services">Expertise</a><a href="#skills">Samples</a><a href="#voices">Voices</a><a href="#contact">Contact</a>
 </nav>
 
 <header class="hero" id="top">
@@ -304,6 +319,8 @@ nav a,nav .me{font-size:12px!important;font-weight:700!important;letter-spacing:
 <section class="band" id="problems" aria-labelledby="pbH" style="padding-top:0"><div class="in"><h2 class="sec" id="pbH">Challenges I solve</h2><div class="pbx"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiM0ODg2N0EiIHN0cm9rZS13aWR0aD0iMS4yNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiA+IDxjaXJjbGUgY3g9IjEyIiBjeT0iMTYiIHI9IjEiIC8+IDxyZWN0IHdpZHRoPSIxOCIgaGVpZ2h0PSIxMiIgeD0iMyIgeT0iMTAiIHJ4PSIyIiAvPiA8cGF0aCBkPSJNNyAxMFY3YTUgNSAwIDAgMSA5LjMzLTIuNSIgLz4gPC9zdmc+" alt="An open padlock" width="300" height="300" loading="lazy"><ul class="pbl"><li class="pb-peach">Projects that lack depth</li><li class="pb-sky">Research that stays theory</li><li class="pb-teal">Training that fades</li><li class="pb-white">Workload that drains teachers</li><li class="pb-peach">Technology that doesn’t fit</li><li class="pb-sky">Innovation that leaves</li><li class="pb-teal">Parents who stay outside</li><li class="pb-white">Departments that work alone</li><li class="pb-peach">Evidence that stops at exams</li><li class="pb-sky">Pilots that never grow</li><li class="pb-teal">Schools that look the same</li></ul></div></div></section>
 <section class="band peri" id="services" aria-labelledby="svH"><div class="in"><h2 class="sec" id="svH" style="color:#fff">Expertise</h2><div class="cfd"><p class="cap">Context and budget fit</p><p class="big2">The simplest in-house solution that works for your school, your staff, your students and your budget.</p><p class="cfdsub">Local solutions, built with simple and free tier tools wherever they do the job.</p></div><div class="svc3" id="svGrid"></div></div></section>
 <section class="band" id="skills" aria-labelledby="skH"><div class="in"><h2 class="sec" id="skH">Samples</h2><div class="skl" id="skGrid"></div></div></section>
+
+<section class="band peri" id="voices" aria-labelledby="vqH"><div class="in"><h2 class="sec" id="vqH" style="color:#fff">What teachers say</h2></div><div class="vbelt"><div class="vtrack"><figure class="vq"><blockquote>“You showed me how to write clear, detailed prompts so AI gives me exactly the help I need. You also introduced me to building interactive HTML activities. Since then, I’ve been making interactive lessons and activities for my English classes, things my students can click through and engage with instead of just reading a worksheet. My lessons are more engaging, and I get much better results from AI because I know how to ask for what I want. It’s also given me confidence to keep experimenting with technology in my teaching, and it has saved a lot of time, honestly. I would tell a colleague to definitely learn with YOU! You make it practical and easy to follow.”</blockquote><figcaption><span class="tav" style="background:#48867A">MH</span><span><h3>Maha Hassan</h3><span class="n">English, Years 7 to 9 · Dar Al Tarbiah</span></span></figcaption></figure><figure class="vq"><blockquote>“I learned how to give accurate instructions so that the outcome would be exactly what I need. It was of great help dividing books into chapters and naming each document by the chapter name indicated in the book. This saved me so much time and effort.”</blockquote><figcaption><span class="tav" style="background:#DE605A">DS</span><span><h3>Dalia Shoukry</h3><span class="n">IGCSE Hotel and Tourism · IKC and Dar Al Tarbiah</span></span></figcaption></figure><figure class="vq"><blockquote>“Working with you opened my eyes to the possibilities of integrating AI into teaching. I learnt to create engaging PowerPoints, differentiated worksheets, interactive activities and assessments tailored to my students’ needs. It has saved me valuable preparation time while making my lessons more creative, engaging and student-centred. I would highly recommend learning with you because you make AI practical, accessible and genuinely useful for everyday classroom teaching.”</blockquote><figcaption><span class="tav" style="background:#2B4C46">RM</span><span><h3>Reem El Masry</h3><span class="n">English, Year 8 · IKC</span></span></figcaption></figure><figure class="vq"><blockquote>“I remember the interactive activity of a mini city to enhance descriptive writing for English students. It was extremely detailed and engaging. I remember the behaviour tracker. Well organised, simple to use and highly useful for referencing in parents meetings. What I gained is inspiration to include AI elements within my classroom and teaching methods. It is new, fresh and adds that something extra to the lesson. If a colleague was interested, I would encourage them to take that step and learn more about how AI could be integrated. It is bound to spark some inspiration and creativity.”</blockquote><figcaption><span class="tav" style="background:#89A6EF">AH</span><span><h3>Ahmed Hussein</h3><span class="n">English, Year 6 · IKC</span></span></figcaption></figure></div><div class="vdots"></div></div></section>
 
 <section class="band contact" id="contact" aria-labelledby="cH"><div class="in">
 <div class="circle"><img src="portrait.jpg" alt="Lyla El-Gueretly smiling" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></div>
@@ -491,6 +508,18 @@ form.addEventListener("submit",async e=>{e.preventDefault();cs.className="cstatu
 $("svGrid").innerHTML=SERVICES.map(([t,ic,l])=>`<div class="cl">${MESHY[ic]?`<img src="${MESHY[ic]}" alt="">`:""}<h3>${esc(t)}</h3><ul>${l.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`).join("");
 document.querySelectorAll(".copy").forEach(b=>b.addEventListener("click",async()=>{try{await navigator.clipboard.writeText($(b.dataset.c).textContent);b.textContent="Copied"}catch(e){b.textContent="Select it"}setTimeout(()=>b.textContent="Copy",1800)}));
 }
+</script>
+<script>
+(function(){var sec=document.getElementById('voices');if(!sec)return;var tr=sec.querySelector('.vtrack'),dots=sec.querySelector('.vdots');
+var cards=[].slice.call(tr.children),n=cards.length,i=0,paused=false;
+cards.forEach(function(c,k){var b=document.createElement('button');b.setAttribute('aria-label','Testimonial '+(k+1)+' of '+n);b.onclick=function(){go(k)};dots.appendChild(b)});
+var db=[].slice.call(dots.children);
+function per(){return window.innerWidth<=760?1:2}
+function go(k){var max=n-per();i=k>max?0:k;var c=cards[i];tr.style.transform='translateX('+(-(c.offsetLeft-cards[0].offsetLeft))+'px)';db.forEach(function(b,j){b.classList.toggle('on',j>=i&&j<i+per())});sec.querySelector('.vbelt').style.height=per()==1?c.offsetHeight+'px':''}
+sec.addEventListener('mouseenter',function(){paused=true});sec.addEventListener('mouseleave',function(){paused=false});
+sec.addEventListener('touchstart',function(){paused=true},{passive:true});sec.addEventListener('touchend',function(){setTimeout(function(){paused=false},4000)});
+window.addEventListener('resize',function(){go(i)});go(0);
+if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(function(){if(!paused)go(i+1)},5000);})();
 </script>
 </body>
 </html>
